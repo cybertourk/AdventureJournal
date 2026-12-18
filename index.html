@@ -169,6 +169,12 @@
                     <h1 id="header-title" class="text-base sm:text-lg font-serif font-black text-amber-500 leading-none drop-shadow-md truncate">Adventure Journal</h1>
                     <p id="header-breadcrumb" class="text-[9px] uppercase tracking-widest text-stone-400 mt-0.5 font-bold truncate">Library</p>
                 </div>
+
+                <!-- DM Bookmarks Quick Button (Hidden for players and on Lobby) -->
+                <button id="header-bookmarks-btn" onclick="window.appActions.openBookmarksTodoModal()" title="DM Bookmarks & To-Do (Alt+B)" class="hidden relative w-8 h-8 rounded-sm bg-stone-800 text-amber-400 border border-amber-700/60 shadow-sm flex items-center justify-center hover:bg-stone-700 hover:text-amber-300 transition flex-shrink-0">
+                    <i class="fa-solid fa-bookmark text-sm"></i>
+                    <span id="header-badge-bookmarks" class="hidden absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 bg-red-700 text-amber-50 text-[9px] font-bold rounded-full border border-stone-950 flex items-center justify-center shadow-md">0</span>
+                </button>
                 
                 <!-- Settings Button -->
                 <button id="settings-btn" class="w-8 h-8 rounded-full bg-stone-800 text-stone-400 border border-stone-700 shadow-sm flex items-center justify-center hover:text-amber-400 transition flex-shrink-0">
@@ -266,6 +272,13 @@
                 <button id="dm-npc-gen-btn" onclick="window.appActions.toggleActionMenu(); window.appActions.openNpcGeneratorUI();" class="hidden col-span-2 bg-stone-900 p-3 rounded-xl shadow-sm border border-fuchsia-600 flex flex-col items-center gap-2 active:scale-95 transition-transform">
                     <div class="w-10 h-10 rounded-full bg-fuchsia-500 text-stone-900 flex items-center justify-center text-lg shadow-inner"><i class="fa-solid fa-user-plus"></i></div>
                     <span class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-50">NPC Generator (DM)</span>
+                </button>
+
+                <!-- DM Bookmarks & To-Do Button -->
+                <button id="dm-bookmarks-sheet-btn" onclick="window.appActions.toggleActionMenu(); window.appActions.openBookmarksTodoModal();" class="hidden relative col-span-2 bg-stone-900 p-3 rounded-xl shadow-sm border border-amber-500 flex flex-col items-center gap-2 active:scale-95 transition-transform">
+                    <div class="w-10 h-10 rounded-full bg-amber-600 text-stone-950 flex items-center justify-center text-lg shadow-inner"><i class="fa-solid fa-bookmark"></i></div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-amber-100">Bookmarks &amp; To-Do (DM)</span>
+                    <span id="sheet-badge-bookmarks" class="hidden absolute top-2 right-4 bg-red-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-md border border-red-800">0</span>
                 </button>
             </div>
         </div>
@@ -406,6 +419,7 @@
             <div class="w-px h-6 bg-[#c2b59b] mx-1 sm:mx-2 self-center"></div>
             <button type="button" onclick="window.appActions.defineEntryFromSelection('ue-textarea')" class="px-2 h-8 flex flex-shrink-0 items-center justify-center text-[10px] sm:text-xs font-bold text-amber-700 hover:text-amber-900 hover:bg-[#d4c5a9] rounded-sm transition uppercase tracking-wider" title="Define Highlighted Text"><i class="fa-solid fa-book-medical mr-1 sm:mr-2"></i> Define</button>
             <button type="button" onclick="window.appActions.preventLinkFromSelection('ue-textarea')" class="px-2 h-8 flex flex-shrink-0 items-center justify-center text-[10px] sm:text-xs font-bold text-stone-500 hover:text-red-900 hover:bg-[#d4c5a9] rounded-sm transition uppercase tracking-wider" title="Prevent Auto-Linking"><i class="fa-solid fa-link-slash mr-1 sm:mr-2"></i> Unlink</button>
+            <button type="button" id="ue-bookmark-btn" onclick="window.appActions.openCreateBookmarkForActiveField('ue-textarea')" class="hidden px-2 h-8 flex flex-shrink-0 items-center justify-center text-[10px] sm:text-xs font-bold text-amber-800 hover:text-stone-900 hover:bg-[#d4c5a9] rounded-sm transition uppercase tracking-wider" title="Drop DM Bookmark at Cursor (Alt+B)"><i class="fa-solid fa-bookmark mr-1 sm:mr-2"></i> Bookmark</button>
         </div>
         <!-- Text Area -->
         <div class="flex-grow p-0 sm:p-4 md:p-8 bg-parchment flex justify-center overflow-hidden pb-[env(safe-area-inset-bottom)]">
