@@ -335,6 +335,14 @@ import {
     renderDatabaseResults
 } from './ui-databases.js';
 
+// --- DM BOOKMARKS & TO-DO IMPORTS ---
+import {
+    openBookmarksTodoModal,
+    openCreateBookmarkModal,
+    openCreateBookmarkForActiveField,
+    navigateToBookmark
+} from './ui-bookmarks.js';
+
 // --- APP ACTIONS HUB --- 
 if (typeof window !== 'undefined') {
     // 1. Capture and preserve existing app actions (like Pattern Magic UI bindings)
@@ -697,6 +705,12 @@ if (typeof window !== 'undefined') {
       executeItemJsonImport,
       renderDatabaseResults,
 
+      // DM Bookmarks & To-Do
+      openBookmarksTodoModal,
+      openCreateBookmarkModal,
+      openCreateBookmarkForActiveField,
+      navigateToBookmark,
+
       // 3. APPLY PRESERVED ACTIONS LAST TO OVERWRITE LEGACY IMPORTS
       ...preservedActions
     };
@@ -763,12 +777,16 @@ if (typeof window !== 'undefined' && typeof history !== 'undefined') {
         const univEditor = document.getElementById('universal-editor-modal');
         const settingsModal = document.getElementById('account-settings-modal');
         const visibilityModal = document.getElementById('visibility-modal');
+        const bookmarkModal = document.getElementById('dm-bookmark-modal');
         
         let modalClosed = false;
         
         // Check if Atlas is in Full Screen Mode
         if (window.appData && window.appData.isAtlasFullScreen) {
             window.appActions.toggleAtlasFullScreen();
+            modalClosed = true;
+        } else if (bookmarkModal && !bookmarkModal.classList.contains('hidden')) {
+            bookmarkModal.classList.add('hidden');
             modalClosed = true;
         } else if (visibilityModal && !visibilityModal.classList.contains('hidden')) {
             visibilityModal.classList.add('hidden');
