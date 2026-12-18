@@ -147,6 +147,7 @@ export function updateDerivedState() {
         if (!window.appData.activeCampaign.customItems) window.appData.activeCampaign.customItems = [];
         if (!window.appData.activeCampaign.itemOverrides) window.appData.activeCampaign.itemOverrides = [];
         if (!window.appData.activeCampaign.rollTables) window.appData.activeCampaign.rollTables = [];
+        if (!window.appData.activeCampaign.dmBookmarks) window.appData.activeCampaign.dmBookmarks = [];
         
         // Build Autocomplete Cache: Combine Codex entries, Heroes, and Rules Glossary
         const aliasMap = new Map();
