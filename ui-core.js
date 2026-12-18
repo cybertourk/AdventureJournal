@@ -16,6 +16,9 @@ import { saveCampaign, notify } from './firebase-manager.js';
 import { getPatternNexusHTML } from './ui-pattern-magic.js';
 import { PATTERN_ASSET_BASE_URL } from './ui-pattern-utils.js';
 
+// IMPORT DM BOOKMARKS SYSTEM
+import { initBookmarkSystem, updateBookmarkBadgesUI, enhanceBookmarkFieldIndicators } from './ui-bookmarks.js';
+
 // --- CONSTANTS & HELPERS ---
 export const BUDGET_BY_LEVEL = { 
     1: 0, 2: 100, 3: 200, 4: 400, 5: 700, 6: 3000, 7: 5400, 8: 8600, 
@@ -141,6 +144,7 @@ export function updateHeaderUI(state) {
         if (backBtn) backBtn.classList.add('hidden');
         if (iconEl) iconEl.classList.remove('hidden');
         if (settingsBtn) settingsBtn.classList.remove('hidden');
+        updateBookmarkBadgesUI(state);
         return;
     }
 
@@ -199,6 +203,8 @@ export function updateHeaderUI(state) {
         if (backBtn) backBtn.classList.add('hidden');
         if (iconEl && state.currentView !== 'pattern-nexus') iconEl.classList.remove('hidden');
     }
+
+    updateBookmarkBadgesUI(state);
 }
 
 export function updateDockUI(state) {
@@ -274,6 +280,7 @@ export const toggleActionMenu = () => {
     const icon = document.getElementById('center-action-icon');
     const dmAssignBtn = document.getElementById('dm-assign-downtime-btn');
     const dmNpcGenBtn = document.getElementById('dm-npc-gen-btn');
+    const dmBookmarksBtn = document.getElementById('dm-bookmarks-sheet-btn');
     
     if (!sheet || !overlay || !icon) return;
     
@@ -282,11 +289,14 @@ export const toggleActionMenu = () => {
         if (camp && camp._isDM) {
             dmAssignBtn.classList.remove('hidden');
             dmNpcGenBtn.classList.remove('hidden');
+            if (dmBookmarksBtn) dmBookmarksBtn.classList.remove('hidden');
         } else {
             dmAssignBtn.classList.add('hidden');
             dmNpcGenBtn.classList.add('hidden');
+            if (dmBookmarksBtn) dmBookmarksBtn.classList.add('hidden');
         }
     }
+    updateBookmarkBadgesUI(window.appData);
     
     if (sheet.classList.contains('open')) {
         sheet.classList.remove('open');
@@ -895,6 +905,8 @@ export let lastRenderedView = null;
 let savedScrollPos = 0;
 
 export function renderApp(state) {
+    initBookmarkSystem();
+
     const container = document.getElementById('app-container');
     if (!container) return;
 
@@ -915,6 +927,7 @@ export function renderApp(state) {
         updateDockUI(state);
         updateChecklistUI(state);
         updatePlayerResourceBar(state);
+        updateBookmarkBadgesUI(state);
         lastRenderedView = state.currentView;
         return; 
     }
@@ -950,6 +963,8 @@ export function renderApp(state) {
     updateDockUI(state);
     updateChecklistUI(state);
     updatePlayerResourceBar(state);
+    updateBookmarkBadgesUI(state);
+    enhanceBookmarkFieldIndicators(container, state);
 
     if (state.currentView === 'session-edit') {
         updateSessionTabUI('session');
